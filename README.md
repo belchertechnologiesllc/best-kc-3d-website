@@ -1,28 +1,44 @@
-# BEST-KC — Kansas City Wedding Design & Boutique Florals
+# BEST-KC — Kansas City Wedding Planning & Florals
 
-"The Cutting Room" — a scroll-driven 3D web experience built with React
-Three Fiber, GSAP ScrollTrigger, and Tailwind CSS.
+The website for BEST-KC (Belcher Event Services Team), Kristin Belcher's
+wedding planning and floral design studio based in Liberty, MO, serving the
+Kansas City Northland. Built to match the real best-kc.com brand, content,
+and page structure.
+
+## Pages
+
+- `/` — Home
+- `/planning` — Full-service wedding planning package
+- `/florals` — Itemized floral price list
+- `/dance` — Homecoming/prom flower order form
+- `/our-story` — About Kristin
+- `/contact` — General inquiry form
+- `/subscribe` — Weekly Bloom / Milestones flower subscriptions
+- `/floral-portfolio` — Photo gallery
 
 ## Stack
 
 - Vite + React + TypeScript
-- React Three Fiber + drei — the hero's brass-and-glass vitrine, live only
-  on desktop/capable devices and lazy-loaded out of the main JS bundle
-- GSAP + ScrollTrigger (CustomEase `settle`/`spring`) — the scroll-scrubbed
-  camera dolly, five-stage bouquet build, and every scroll/hover reveal
-- Tailwind CSS v4
+- React Router (client-side routing)
+- Tailwind CSS v4, with the real BEST-KC brand palette/fonts in
+  `src/styles/tokens.css` (Libre Baskerville, Lato, Lobster)
+- Forms submit via [Web3Forms](https://web3forms.com) — see below
 
-## Mobile & low-power fallback
+## Forms / Web3Forms setup
 
-Below 768px, on devices reporting `deviceMemory < 4`, or without WebGL,
-the hero swaps the live canvas for `MobileHeroFallback`: six pre-rendered
-JPEG keyframes (`public/hero-frames/`) cross-faded by the same
-scroll-driven `buildProgress` state the 3D scene reads, so the build still
-advances with scroll at near-zero GPU/JS cost. Regenerate these frames
-after any visual change to the vitrine/bouquet by loading the dev build
-with `window.__FORCE_3D__ = true` injected before a mobile-viewport
-capture (see git history for the capture script), scrolling through the
-five stage boundaries, and screenshotting the canvas region.
+The Contact, Dance order, and Flower Subscription forms post to Web3Forms,
+a free form-backend service that emails submissions straight to
+kristin@best-kc.com — no custom backend required.
+
+1. Go to https://web3forms.com and enter `kristin@best-kc.com` to get a
+   free access key emailed to that inbox (no account needed).
+2. Copy `.env.example` to `.env` and set:
+   ```
+   VITE_WEB3FORMS_KEY=your-access-key-here
+   ```
+3. Restart the dev server / redeploy. Until this key is set, forms show a
+   friendly error asking people to call or email instead, rather than
+   failing silently.
 
 ## Develop
 
@@ -40,9 +56,7 @@ npm run preview # serve the production build locally
 
 ## Deploy
 
-`dist/` is a static build with no server-side requirements — deploy it to
-any static host (Netlify, Vercel, Cloudflare Pages, S3+CDN, etc.) by
-pointing the host at the build command (`npm run build`) and output
-directory (`dist`). Update the canonical/OG URLs in `index.html` and
-`public/robots.txt` / `public/sitemap.xml` if the production domain
-differs from `best-kc.com`.
+`dist/` is a static build with no server-side requirements. `vercel.json`
+rewrites all paths to `index.html` so direct links to routes like
+`/florals` work with client-side routing. Set `VITE_WEB3FORMS_KEY` as an
+environment variable on the host so forms work in production.

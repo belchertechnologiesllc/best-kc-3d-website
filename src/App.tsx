@@ -1,31 +1,30 @@
-import { Nav } from './components/ui/Nav'
-import { Hero } from './components/sections/Hero'
-import { Philosophy } from './components/sections/Philosophy'
-import { Services } from './components/sections/Services'
-import { Process } from './components/sections/Process'
-import { Gallery } from './components/sections/Gallery'
-import { Configurator } from './components/sections/Configurator'
-import { Faq } from './components/sections/Faq'
-import { Booking } from './components/sections/Booking'
-import { Footer } from './components/sections/Footer'
-import { ConfiguratorProvider } from './lib/configurator-context'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Layout } from './components/layout/Layout'
+import { Home } from './pages/Home'
+import { Planning } from './pages/Planning'
+import { Florals } from './pages/Florals'
+import { Dance } from './pages/Dance'
+import { OurStory } from './pages/OurStory'
+import { Contact } from './pages/Contact'
+import { Subscribe } from './pages/Subscribe'
+import { FloralPortfolio } from './pages/FloralPortfolio'
 
 function App() {
   return (
-    <ConfiguratorProvider>
-      <Nav />
-      <main>
-        <Hero />
-        <Philosophy />
-        <Services />
-        <Process />
-        <Gallery />
-        <Configurator />
-        <Faq />
-        <Booking />
-      </main>
-      <Footer />
-    </ConfiguratorProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="planning" element={<Planning />} />
+          <Route path="florals" element={<Florals />} />
+          <Route path="dance" element={<Dance />} />
+          <Route path="our-story" element={<OurStory />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="subscribe" element={<Subscribe />} />
+          <Route path="floral-portfolio" element={<FloralPortfolio />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
