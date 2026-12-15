@@ -24,11 +24,11 @@ export const navLinks = [
 
 export const footerLegalLinks = [
   { label: 'Portfolio', to: '/floral-portfolio' },
-  { label: 'Privacy', href: 'https://www.best-kc.com/privacy' },
-  { label: 'Terms', href: 'https://www.best-kc.com/termsandconditions' },
-  { label: 'Accessibility', href: 'https://www.best-kc.com/accessibility' },
-  { label: 'Returns', href: 'https://www.best-kc.com/returns' },
-  { label: 'Cookies', href: 'https://www.best-kc.com/cookies' },
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Terms', to: '/termsandconditions' },
+  { label: 'Accessibility', to: '/accessibility' },
+  { label: 'Returns', to: '/returns' },
+  { label: 'Cookies', to: '/cookies' },
 ] as const
 
 export const floralCategories = [

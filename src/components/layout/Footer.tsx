@@ -9,15 +9,9 @@ export function Footer() {
           {footerLegalLinks.map((item, i) => (
             <span key={item.label} className="flex items-center gap-2">
               {i > 0 && <span className="text-mauve-300">|</span>}
-              {'to' in item ? (
-                <Link to={item.to} className="hover:text-wine-700">
-                  {item.label}
-                </Link>
-              ) : (
-                <a href={item.href} target="_blank" rel="noreferrer" className="hover:text-wine-700">
-                  {item.label}
-                </a>
-              )}
+              <Link to={item.to} className="hover:text-wine-700">
+                {item.label}
+              </Link>
             </span>
           ))}
         </nav>
