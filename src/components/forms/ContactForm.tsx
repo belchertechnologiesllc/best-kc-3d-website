@@ -10,7 +10,10 @@ const helpOptions = [
 ]
 
 export function ContactForm() {
-  const { status, errorMessage, submit } = useWeb3Form({ subject: 'New contact form submission — BEST-KC' })
+  const { status, errorMessage, submit } = useWeb3Form({
+    accessKey: import.meta.env.VITE_WEB3FORMS_CONTACT_KEY,
+    subject: 'New contact form submission — BEST-KC',
+  })
 
   return (
     <form

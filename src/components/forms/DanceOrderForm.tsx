@@ -8,7 +8,10 @@ const flowerOptions = [
 ]
 
 export function DanceOrderForm() {
-  const { status, errorMessage, submit } = useWeb3Form({ subject: 'New dance flower order — BEST-KC' })
+  const { status, errorMessage, submit } = useWeb3Form({
+    accessKey: import.meta.env.VITE_WEB3FORMS_DANCE_KEY,
+    subject: 'New dance flower order — BEST-KC',
+  })
 
   return (
     <form

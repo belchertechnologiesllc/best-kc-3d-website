@@ -9,7 +9,10 @@ const plans = [
 ]
 
 export function SubscriptionForm() {
-  const { status, errorMessage, submit } = useWeb3Form({ subject: 'New flower subscription signup — BEST-KC' })
+  const { status, errorMessage, submit } = useWeb3Form({
+    accessKey: import.meta.env.VITE_WEB3FORMS_SUBSCRIBE_KEY,
+    subject: 'New flower subscription signup — BEST-KC',
+  })
 
   return (
     <form
